@@ -9,6 +9,8 @@ RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoload
 
 COPY . .
 
-EXPOSE 8005
+# EXPOSE 8005
 
-CMD ["php", "-S", "0.0.0.0:8005", "-t", "public"]
+# CMD ["php", "-S", "0.0.0.0:8005", "-t", "public"]
+EXPOSE 8005
+CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-8005} -t public"]

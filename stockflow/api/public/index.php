@@ -4,7 +4,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use Slim\Factory\AppFactory;
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
-$dotenv->load();
+// $dotenv->load();
+$dotenv->safeLoad();
 
 $app = AppFactory::create();
 

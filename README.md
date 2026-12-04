@@ -534,3 +534,49 @@ Notes:
 
 - Netlify does not run your PHP backend in this setup.
 - Your API must be publicly reachable over HTTPS for production use.
+
+## 16. Render Deployment (PHP Backend)
+
+The PHP REST API is deployed and publicly accessible through Render.
+
+**Deployment configuration:**
+
+- Hosting platform: Render
+- Service name: `stockflow`
+- Repository: `1967cooder/stockflow`
+- Branch: `lesson6-exercises`
+- Root directory: `stockflow/api`
+- Runtime: Docker
+- Instance type: Free
+
+**Production API URL:**
+
+https://stockflow-fs2q.onrender.com
+
+**API base path:**
+
+https://stockflow-fs2q.onrender.com/api
+
+**Environment variables configured in Render:**
+
+- `CLIENT_URL`
+- `GEMINI_API_KEY`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_URL`
+
+**Backend configuration:**
+
+- PHP 8.1+
+- Slim 4
+- Composer dependencies
+- Dockerfile
+- PHP built-in server using the Render-provided `PORT` environment variable (default: 8005).
+
+**Production architecture:**
+
+- Frontend: Netlify
+- Backend: Render
+- Database, Authentication and Storage: Supabase
+- AI integration: Google Gemini API
+
+The Netlify frontend communicates with the independently hosted PHP REST API over HTTPS. Render handles the backend deployment, while Netlify handles the frontend build and hosting.

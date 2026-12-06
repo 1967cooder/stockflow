@@ -580,3 +580,5 @@ https://stockflow-fs2q.onrender.com/api
 - AI integration: Google Gemini API
 
 The Netlify frontend communicates with the independently hosted PHP REST API over HTTPS. Render handles the backend deployment, while Netlify handles the frontend build and hosting.
+
+All rights reserved Silvana Lindholm
